@@ -20,13 +20,13 @@ export class StartTransactionHandler {
     ) {
       return {
         transactionId: 0,
-        idtagInfo: { status: "Invalid" },
+        idTagInfo: { status: "Invalid" },
       };
     }
 
     const result = await pool.query(
       `INSERT INTO transactions (charge_point_id, connector_id, id_tag, meter_start, start_time)
-       VALUES (1$, $2, $3, $4, $5)
+       VALUES ($1, $2, $3, $4, $5)
        RETURNING id`,
       [
         chargePointId,
@@ -39,7 +39,7 @@ export class StartTransactionHandler {
 
     return {
       transactionId: result.rows[0].id,
-      idtagInfo: { status: "Accepted" },
+      idTagInfo: { status: "Accepted" },
     };
   }
 }

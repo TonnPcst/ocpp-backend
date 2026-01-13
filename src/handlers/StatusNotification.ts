@@ -11,7 +11,7 @@ export class StatusNotificationHandler {
   ): Promise<StatusNotificationResponse> {
     await pool.query(
       `INSERT INTO connector_status (charge_point_id, connector_id, status, error_code, timestamp)
-       VALUE ($1, $2, $3, $4, $5)`,
+       VALUES ($1, $2, $3, $4, $5)`,
       [
         chargePointId,
         payload.connectorId,

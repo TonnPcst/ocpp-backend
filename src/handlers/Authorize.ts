@@ -7,8 +7,8 @@ export class AuthorizeHandler {
     payload: AuthorizeRequest
   ): Promise<AuthorizeResponse> {
     const result = await pool.query(
-      `SELECT status, expiry_date, parent_id_tag
-         FROM id_tags
+      `SELECT status, expiry_date, parent_id_tag 
+         FROM id_tags 
          WHERE id_tag = $1`,
       [payload.idTag]
     );

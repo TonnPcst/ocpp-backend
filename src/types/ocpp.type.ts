@@ -74,7 +74,7 @@ export interface StartTransactionRequest {
 
 export interface StartTransactionResponse {
   transactionId: number;
-  idtagInfo: {
+  idTagInfo: {
     status: "Accepted" | "Blocked" | "Expired" | "Invalid" | "ConcurrentTx";
     expiryDate?: string;
     parentIdTag?: string;

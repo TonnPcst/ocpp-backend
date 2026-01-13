@@ -12,11 +12,12 @@ export class StopTransactionHandler {
     await pool.query(
       `UPDATE transactions
        SET meter_stop = $1, stop_time = $2, stop_reason = $3
-       WHERE id = $4`[
-        (payload.meterStop,
+       WHERE id = $4`,
+      [
+        payload.meterStop,
         payload.timestamp,
         payload.reason,
-        payload.transactionId)
+        payload.transactionId,
       ]
     );
 

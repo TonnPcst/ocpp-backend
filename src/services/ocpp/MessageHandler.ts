@@ -21,9 +21,9 @@ export class MessageHandler {
     this.handlers.set("BootNotification", new BootNotificationHandler());
     this.handlers.set("Heartbeat", new HeartbeatHandler());
     this.handlers.set("StatusNotification", new StatusNotificationHandler());
+    this.handlers.set("Authorize", new AuthorizeHandler());
     this.handlers.set("StartTransaction", new StartTransactionHandler());
     this.handlers.set("StopTransaction", new StopTransactionHandler());
-    this.handlers.set("Authorize", new AuthorizeHandler());
     this.handlers.set("MeterValues", new MeterValuesHandler());
   }
 
